@@ -2282,6 +2282,8 @@ static int sweph(double tjd, int ipli, int ifno, int32 iflag, double *xsunb, AS_
   double tsel = tjd;    /* date by which the file is chosen, see below */
   double tjd_nom = tjd; /* a date in the nominal range of the file opened */
   double tnom1_prev = 0; /* end of that range if the previous file was opened */
+  AS_BOOL prev_absent = FALSE; /* the first-day rule below looked for the
+                                * previous file and it is not there */
   double xemb[6], xx[6], *xp;
   struct plan_data *pdp;
   struct plan_data *pedp = &swed.pldat[SEI_EARTH];
@@ -2323,6 +2325,7 @@ static int sweph(double tjd, int ipli, int ifno, int32 iflag, double *xsunb, AS_
     tsel = tjd_calc;
   tjd_nom = tsel;
 reselect:
+  prev_absent = FALSE;
   if (fdp->fptr != NULL) {
     /* if tjd is beyond file range, close old file.
      * if new asteroid, close old file.
@@ -2416,6 +2419,8 @@ again:
             return(NOT_AVAILABLE);
           retc = read_const(ifno, serr);
           tjd_nom = tsel - 1000;
+        } else {
+          prev_absent = TRUE;
         }
       }
     // tjd too close to file end => use next file (not necessary)
@@ -2434,20 +2439,22 @@ again:
      * Otherwise an open file would serve dates for which a new search
      * chooses another file, and the result would depend on history.
      * The first-day rule applies also to a file opened by the rule itself
-     * (the previous file): its own first day belongs to its predecessor. */
+     * (the previous file): its own first day belongs to its predecessor.
+     *
+     * The first day is excluded without opening the previous file to see
+     * whether it exists, unless the rule above has just looked for it and
+     * found it missing. Excluding the day when its owner is not yet known
+     * only narrows the range this open file serves: a call in that day
+     * closes the file, and the fresh search above makes the probe and
+     * chooses as before. */
     gen_filename_range(tjd_nom, ipli, &fdp->tnom0, &fdp->tnom1);
-    if (tjd_nom != tjd)
+    /* tjd_nom differs from tsel only where the first-day rule above opened
+     * the previous file (it differs from tjd also when the file is opened
+     * by an evaluation within a day of the swe_calc() date) */
+    if (tjd_nom != tsel)
       fdp->tnom1 = tnom1_prev;
-    if (fdp->tnom0 > -1e29 && fdp->tnom0 < fdp->tfstart + 1) {
-      char fname2[AS_MAXCH];
-      FILE *fptest;
-      swi_gen_filename(fdp->tnom0 - 1000, ipli, fname2);
-      if (strcmp(fname2, fname) != 0
-        && (fptest = swi_fopen(-1, fname2, swed.ephepath, NULL)) != NULL) {
-        fclose(fptest);
-        fdp->tnom0 = fdp->tfstart + 1;
-      }
-    }
+    if (fdp->tnom0 > -1e29 && fdp->tnom0 < fdp->tfstart + 1 && !prev_absent)
+      fdp->tnom0 = fdp->tfstart + 1;
   }
   /* if first ephemeris file (J-3000), it might start a mars period
    * after -3000. if last ephemeris file (J3000), it might end a

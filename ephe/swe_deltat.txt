@@ -1,0 +1,44 @@
+# swe_deltat.txt - Delta T in seconds for 1 January of the year
+# Swiss Ephemeris, 1 Dec 2026: the values of the built-in table of SE 3.00.00
+# 2001-2026 observed (IERS, USNO), 2027 predicted (IERS Bulletin A of
+# 26 Nov 2026), 2028-2033 extrapolated (polynomial of SE 3.00.00).
+#
+# In the ephemeris path, these values override the built-in Delta T table
+# of the library (all releases 2.x). The years must follow each other
+# without gaps. The file is read once, at the first computation of
+# Delta T; SE 2.x finds it only if swe_set_ephe_path() or swe_calc() is
+# called before that (e.g. before the first swe_calc_ut() or swe_deltat()).
+# The file is updated every January: replace it then, or delete it.
+2001 64.0908
+2002 64.2998
+2003 64.4734
+2004 64.5736
+2005 64.6876
+2006 64.8452
+2007 65.1464
+2008 65.4574
+2009 65.7768
+2010 66.0699
+2011 66.3246
+2012 66.6030
+2013 66.9069
+2014 67.2810
+2015 67.6439
+2016 68.1024
+2017 68.5927
+2018 68.9676
+2019 69.2202
+2020 69.3612
+2021 69.3594
+2022 69.2945
+2023 69.2039
+2024 69.1752
+2025 69.1377
+2026 69.1099
+2027 69.3067
+2028 69.5340
+2029 69.7635
+2030 69.9954
+2031 70.2295
+2032 70.4661
+2033 70.7050

@@ -3,8 +3,8 @@ Archive:  /home/spc/sweph/sweph.zip
 --------  ------  ------- ---- ---------- ----- --------  ----
     2371  Defl:N     1071  55% 04-21-2021 11:26 0e6caf96  sweph/src/LICENSE
   150999  Defl:N    36291  76% 11-23-2026 21:08 ec4e9adb  sweph/src/swetest.c
-  303242  Defl:N    69989  77% 11-24-2026 13:42 c88d899e  sweph/src/sweph.c
-  175612  Defl:N    52228  70% 11-20-2026 18:43 4fb092d0  sweph/src/swephlib.c
+  304313  Defl:N    70451  77% 11-29-2026 12:13 2a5dee87  sweph/src/sweph.c
+  175760  Defl:N    52313  70% 11-25-2026 16:29 f81875dc  sweph/src/swephlib.c
    33613  Defl:N    10183  70% 05-23-2024 17:41 3bd888de  sweph/src/swejpl.c
    61411  Defl:N    19581  68% 04-24-2023 08:29 df81c9c3  sweph/src/swemmoon.c
    27880  Defl:N     9567  66% 08-06-2021 14:29 40441416  sweph/src/swemplan.c
@@ -13,7 +13,7 @@ Archive:  /home/spc/sweph/sweph.zip
    20063  Defl:N     6280  69% 08-06-2021 14:29 6fd04744  sweph/src/swedate.c
   225774  Defl:N    55978  75% 02-05-2026 12:12 67a7d3f3  sweph/src/swecl.c
   122777  Defl:N    29803  76% 10-25-2026 16:04 0d704f91  sweph/src/swehel.c
-   34648  Defl:N    12271  65% 11-22-2026 13:50 0a7f83d2  sweph/src/sweph.h
+   34738  Defl:N    12310  65% 11-29-2026 12:21 f000b864  sweph/src/sweph.h
     3987  Defl:N     1798  55% 01-27-2026 17:00 7d385f7f  sweph/src/swejpl.h
     7952  Defl:N     2940  63% 11-20-2026 20:25 5b5a864f  sweph/src/swephlib.h
    41128  Defl:N    11884  71% 11-22-2026 23:10 0b43dfd4  sweph/src/swephexp.h
@@ -24,21 +24,22 @@ Archive:  /home/spc/sweph/sweph.zip
    17785  Defl:N     3934  78% 12-11-2021 17:28 8ca11b3c  sweph/src/swedll.h
 16371827  Defl:N  5157387  69% 11-24-2026 07:53 df6aae61  sweph/src/seasnam.txt
     6119  Defl:N     2792  54% 11-13-2026 11:16 8f14d876  sweph/src/seorbel.txt
-  136618  Defl:N    51384  62% 03-23-2025 22:53 60e44a5f  sweph/src/sefstars.txt
+  136787  Defl:N    51283  63% 11-27-2026 17:56 e1eb1528  sweph/src/sefstars.txt
      282  Defl:N      178  37% 08-27-2022 23:39 fad21251  sweph/src/seleapsec.txt
+    1137  Defl:N      619  46% 12-01-2026 13:34 71659d0b  sweph/src/swe_deltat.txt
     1806  Defl:N      556  69% 06-06-2019 15:40 2a7f8fa4  sweph/src/swewin/swewin.h
     6385  Defl:N     1701  73% 02-02-2016 17:19 4376a5bd  sweph/src/swewin/swewin.rc
     2984  Defl:N      689  77% 02-02-2016 14:00 e7f30b84  sweph/src/swewin/resource.h
    44156  Defl:N    10521  76% 08-04-2021 18:53 993be563  sweph/src/swewin/swewin.c
   131584  Defl:N    68710  48% 11-23-2026 21:14 9f6d4834  sweph/bin/swewin32.exe
- 1008640  Defl:N   466917  54% 11-24-2026 13:51 90673968  sweph/bin/swetest.exe
-  939520  Defl:N   457828  51% 11-24-2026 13:51 a2bfe3fb  sweph/bin/swetest64.exe
+ 1008640  Defl:N   466821  54% 12-01-2026 13:41 bf255ff3  sweph/bin/swetest.exe
+  939520  Defl:N   458105  51% 12-01-2026 13:41 7a8a20fd  sweph/bin/swetest64.exe
   248832  Defl:N   120925  51% 11-23-2026 21:08 6aa4172e  sweph/bin/swete32.exe
   266240  Defl:N   129288  51% 11-23-2026 21:08 d95e734c  sweph/bin/swete64.exe
-  922624  Defl:N   430265  53% 11-24-2026 13:51 afeac822  sweph/bin/swedll32.dll
-   25034  Defl:N     3585  86% 11-24-2026 13:51 0d8edff5  sweph/bin/swedll32.lib
-  855552  Defl:N   419668  51% 11-24-2026 13:51 66bd4942  sweph/bin/swedll64.dll
-   23050  Defl:N     3403  85% 11-24-2026 13:51 0d252cfe  sweph/bin/swedll64.lib
+  922624  Defl:N   430356  53% 12-01-2026 13:40 23ef514b  sweph/bin/swedll32.dll
+   25034  Defl:N     3585  86% 12-01-2026 13:40 0d8edff5  sweph/bin/swedll32.lib
+  855552  Defl:N   419684  51% 12-01-2026 13:40 a7475447  sweph/bin/swedll64.dll
+   23050  Defl:N     3403  85% 12-01-2026 13:40 0d252cfe  sweph/bin/swedll64.lib
    21587  Defl:N     1858  91% 06-11-2019 13:57 284a35ca  sweph/src/projects/swedll32.vcxproj
    21915  Defl:N     1915  91% 06-11-2019 14:28 fddb23e4  sweph/src/projects/swedll64.vcxproj
    20229  Defl:N     1759  91% 06-11-2019 15:30 511a0233  sweph/src/projects/swedlltrm32.vcxproj
@@ -61,16 +62,14 @@ Archive:  /home/spc/sweph/sweph.zip
   308736  Defl:N    98708  68% 06-07-2018 10:55 9151f930  sweph/vb/orbit.xls
    39440  Defl:N     5756  85% 08-12-2021 09:05 d147fe56  sweph/vb/swedecl64.txt
    43332  Defl:N     6005  86% 08-12-2021 09:10 f9de44ff  sweph/vb/swedecl.txt
-   25034  Defl:N     3585  86% 11-24-2026 13:51 0d8edff5  sweph/vb/swedll32.lib
+   25034  Defl:N     3585  86% 12-01-2026 13:40 0d8edff5  sweph/vb/swedll32.lib
   319130  Stored   319130   0% 10-16-2021 09:14 0d5a06d2  sweph/vb/Sweph32_For_Excel_VBA_and_VB.zip
    42141  Defl:N     6378  85% 08-04-2021 18:29 17c881de  sweph/vb/sweph_vb7_64.bas
-  989672  Defl:N   148417  85% 11-24-2026 16:47 ae658601  sweph/doc/swisseph.htm
- 1324802  Defl:N   152910  89% 11-23-2026 20:54 71c2f16f  sweph/doc/swephprg.htm
- 2528509  Defl:N  2367313   6% 11-24-2026 16:46 4d8b2554  sweph/doc/swisseph.pdf
- 2230114  Defl:N  1995501  11% 11-23-2026 20:53 d597052c  sweph/doc/swephprg.pdf
+ 1477121  Defl:N  1392768   6% 11-28-2026 15:09 6b6d77f7  sweph/doc/swisseph.pdf
+  567423  Defl:N   482148  15% 11-28-2026 15:09 cc74ef04  sweph/doc/swephprg.pdf
     6149  Defl:N     5697   7% 09-09-1997 15:14 f6c4c592  sweph/doc/sweph.gif
     9552  Defl:N     9453   1% 09-09-1997 15:14 eb7b1d85  sweph/doc/swephin.gif
    15280  Defl:N     7592  50% 09-30-1997 14:25 09268855  sweph/doc/sweph.cdr
    15528  Defl:N     7239  53% 09-30-1997 14:24 9e01c14f  sweph/doc/swephin.cdr
 --------          -------  ---                            -------
-31200901         13035217  58%                            71 files
+26174963         10247384  61%                            70 files

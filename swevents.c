@@ -297,7 +297,7 @@ char cmdline[4 * AS_MAXCH];
 char *stit = "Planetary Phenomena";
 
 #if MSDOS
-# define   EPHEPATH "C:\\C600\\SOURCE\\SWEPH\\"
+# define   EPHEPATH SE_EPHE_PATH	// default ephemeris path of the library
 #else
 # define   EPHEPATH "/home/ephe"
 #endif
@@ -457,6 +457,9 @@ int main(int argc, char *argv[])
 	strcpy(fname, argv[i]+5);
     } else if (strcmp(argv[i], "-eswe") == 0) {
       whicheph = SEFLG_SWIEPH;
+    } else if (strncmp(argv[i], "-edir", 5) == 0) {
+      if (strlen(argv[i] + 5) < AS_MAXCH)
+	strcpy(ephepath, argv[i] + 5);
     } else if (strcmp(argv[i], "-emos") == 0) {
       whicheph = SEFLG_MOSEPH;
     } else if (strcmp(argv[i], "-zlong") == 0) {

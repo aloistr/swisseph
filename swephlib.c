@@ -3462,16 +3462,17 @@ int32 swi_set_tid_acc(double tjd_ut, int32 iflag, int32 denum, char *serr)
  * sidereal time is derived.
  * The algoritm provides exact agreement for epoch 1 Jan. 2003 with the 
  * definition of sidereal time as given in the IERS Convention 2010.
+ * deltat = Delta T in days at tjd_ut.
  */
 /*#define SIDT_LTERM   TRUE
 #if SIDT_LTERM*/
-static double sidtime_long_term(double tjd_ut, double eps, double nut)
+static double sidtime_long_term(double tjd_ut, double deltat, double eps, double nut)
 {
   double tsid = 0, tjd_et;
   double dlon, xs[6], xobl[6], dhour, nutlo[2];
   double dlt = AUNIT / CLIGHT / 86400.0;
   double t, t2, t3;
-  tjd_et = tjd_ut + swe_deltat_ex(tjd_ut, -1, NULL);
+  tjd_et = tjd_ut + deltat;
   t = (tjd_et - J2000) / 365250.0;
   t2 = t * t; t3 = t * t2;
   /* mean longitude of earth J2000 */
@@ -3642,14 +3643,58 @@ static double sidtime_non_polynomial_part(double tt)
 /* sidtime_long_term() is not used between the following two dates */
 #define SIDT_LTERM_T0  2396758.5  /* 1 Jan 1850  */
 #define SIDT_LTERM_T1  2469807.5  /* 1 Jan 2050  */
-#define SIDT_LTERM_OFS0   (0.000378172 / 15.0)
-#define SIDT_LTERM_OFS1   (0.001385646 / 15.0)
+
+/* mean sidereal time in hours, ERA-based expression for Greenwich Sidereal
+ * Time based on the IAU 2006 precession (IERS Conventions 2010), without
+ * the equation of the equinoxes; deltat = Delta T in days at tjd */
+static double sidtime_iers_mean(double tjd, double deltat)
+{
+  double jdrel = tjd - J2000;
+  double tt = (tjd + deltat - J2000) / 36525.0;
+  double gmst = swe_degnorm((0.7790572732640 + 1.00273781191135448 * jdrel) * 360);
+  gmst += (0.014506 + tt * (4612.156534 +  tt * (1.3915817 + tt * (-0.00000044 + tt * (-0.000029956 + tt * -0.0000000368))))) / 3600.0;
+  gmst = swe_degnorm(gmst + sidtime_non_polynomial_part(tt));
+  return gmst / 15.0;
+}
+
+/* Offset of sidtime_long_term() from the IERS expression at 1 Jan 1850
+ * (i = 0) or 1 Jan 2050 (i = 1). It is subtracted before 1850 and after 2050,
+ * so that sidereal time is continuous at these dates. sidtime_long_term()
+ * takes the mean Sun at TT and changes by 0.0027 s per second of Delta T;
+ * therefore the offset is computed with the Delta T of the current model at
+ * that date (not with a user-defined Delta T, which would shift sidereal
+ * time far from these dates) and the current precession model. (Until
+ * Nov. 2026 constants 0.000378172 / 15 and 0.001385646 / 15 hours, which fit
+ * Delta T 6.9 s at 1850 and 121 s at 2050; with the Delta T of SE 2.10.04
+ * sidereal time jumped by 0.007 s at 1850 and 0.125 s at 2050.) */
+static double sidt_lterm_offset(int i)
+{
+  static TLS double dt_save[2] = {-1e10, -1e10}, ofs_save[2];
+  static TLS int prec_save[2] = {-1, -1}, prec_short_save[2] = {-1, -1};
+  double tjd = (i == 0) ? SIDT_LTERM_T0 : SIDT_LTERM_T1;
+  double dt, d;
+  int prec = swed.astro_models[SE_MODEL_PREC_LONGTERM];
+  int prec_short = swed.astro_models[SE_MODEL_PREC_SHORTTERM];
+  calc_deltat(tjd, -1, &dt, NULL);
+  if (dt != dt_save[i] || prec != prec_save[i] || prec_short != prec_short_save[i]) {
+    /* mean sidereal time: eps != 0 and nut = 0 */
+    d = sidtime_long_term(tjd, dt, 1, 0) - sidtime_iers_mean(tjd, dt);
+    if (d > 12) d -= 24;
+    if (d < -12) d += 24;
+    ofs_save[i] = d;
+    dt_save[i] = dt;
+    prec_save[i] = prec;
+    prec_short_save[i] = prec_short;
+  }
+  return ofs_save[i];
+}
+
 double CALL_CONV swe_sidtime0(double tjd, double eps, double nut)
 {
   double jd0;    	/* Julian day at midnight Universal Time */
   double secs;   	/* Time of day, UT seconds since UT midnight */
-  double eqeq, jd, tu, tt, msday, jdrel;
-  double gmst, dadd;
+  double eqeq, jd, tu, tt, msday;
+  double gmst;
   int prec_model_short = swed.astro_models[SE_MODEL_PREC_SHORTTERM];
   int sidt_model = swed.astro_models[SE_MODEL_SIDT];
   if (prec_model_short == 0) prec_model_short = SEMOD_PREC_DEFAULT_SHORT;
@@ -3657,11 +3702,11 @@ double CALL_CONV swe_sidtime0(double tjd, double eps, double nut)
   swi_init_swed_if_start();
   if (sidt_model == SEMOD_SIDT_LONGTERM) {
     if (tjd <= SIDT_LTERM_T0 || tjd >= SIDT_LTERM_T1) {
-      gmst = sidtime_long_term(tjd, eps, nut);
+      gmst = sidtime_long_term(tjd, swe_deltat_ex(tjd, -1, NULL), eps, nut);
       if (tjd <= SIDT_LTERM_T0)
-	gmst -= SIDT_LTERM_OFS0;
+	gmst -= sidt_lterm_offset(0);
       else if (tjd >= SIDT_LTERM_T1)
-	gmst -= SIDT_LTERM_OFS1;
+	gmst -= sidt_lterm_offset(1);
       if (gmst >= 24) gmst -= 24;
       if (gmst < 0) gmst += 24;
       goto sidtime_done;
@@ -3683,14 +3728,7 @@ double CALL_CONV swe_sidtime0(double tjd, double eps, double nut)
   if (sidt_model == SEMOD_SIDT_IERS_CONV_2010 || sidt_model == SEMOD_SIDT_LONGTERM) {
     /*  ERA-based expression for Greenwich Sidereal Time (GST) based 
      *  on the IAU 2006 precession */
-    jdrel = tjd - J2000;
-    tt = (tjd + swe_deltat_ex(tjd, -1, NULL) - J2000) / 36525.0;
-    gmst = swe_degnorm((0.7790572732640 + 1.00273781191135448 * jdrel) * 360);
-    gmst += (0.014506 + tt * (4612.156534 +  tt * (1.3915817 + tt * (-0.00000044 + tt * (-0.000029956 + tt * -0.0000000368))))) / 3600.0;
-    dadd = sidtime_non_polynomial_part(tt);
-    gmst = swe_degnorm(gmst + dadd);
-    /*printf("gmst iers=%f \n", gmst);*/
-    gmst = gmst / 15.0 * 3600.0;
+    gmst = sidtime_iers_mean(tjd, swe_deltat_ex(tjd, -1, NULL)) * 3600.0;
   /* sidt_model == SEMOD_SIDT_IAU_2006, older standards according to precession model */
   } else if (sidt_model == SEMOD_SIDT_IAU_2006) {
     tt = (jd0 + swe_deltat_ex(jd0, -1, NULL) - J2000)/36525.0; /* TT in centuries after J2000 */

@@ -53,7 +53,7 @@ Public Declare Function swe_calc_ut Lib "swedll32.dll" _
                     ' serr must be able to hold 256 bytes
 
 Public Declare Function swe_calc_pctr Lib "swedll32.dll" _
-        Alias "_swe_calc_ut@28" ( _
+        Alias "_swe_calc_pctr@28" ( _
           ByVal tjd_ut As Double, _
           ByVal ipl As Int32, _
           ByVal iplctr As Int32, _
@@ -363,7 +363,7 @@ Public Declare Function swe_get_planet_name Lib "swedll32.dll" _
         ) As String
 
 Public Declare Function swe_get_ayanamsa_name Lib "swedll32.dll" _
-        Alias "_swe_get_planet_name@4" ( _
+        Alias "_swe_get_ayanamsa_name@4" ( _
           ByVal isidmode As Int32 _
         ) As String
 

@@ -1,6 +1,6 @@
 readme.md  created 5-oct-2017 by Alois Treindl
 
-last update 14-apr-2026
+last update 18-dec-2026
 
 ## About the Swiss Ephemeris:
 
@@ -9,6 +9,13 @@ software. It is of little use for a non-programmer
 
 Swiss Ephemeris was developed by Dieter Koch and Alois Treindl, while both were
 employed by Astrodienst AG in Zollikon/Zürich Switzerland.
+
+This is the old repository for Swiss Ephemeris 2, last release 2.10.4.
+This old repository no longer receives updats, except for security bugs.
+
+The current release is Swiss Ephemeris 3 in repository
+https://github.com/aloistr/swisseph3
+
 
 Most astrological programmers all over the world use Swiss Ephemeris in their
 software. 
